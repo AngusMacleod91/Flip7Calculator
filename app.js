@@ -74,23 +74,21 @@
     const i = Flip7.current(game), p = game.players[i], task = Flip7.topTask(game);
     const drawn = task ? 3 - task.left : 0;
     const cards = p.numbers.map(n => `<span>${n}</span>`)
-      .concat(p.modifiers.map(m => `<span class="mod">${label(m)}</span>`), p.second ? '<span class="chance">Second<br>Chance</span>' : []);
+      .concat(p.modifiers.map(m => `<span class="mod">${label(m)}</span>`));
     const others = game.players.filter((q, k) => k !== i && q.status === 'active').length;
     const after = Flip7.nextActive(game, game.turn);
-    const next = task ? 'Sticking is off until the three cards are drawn'
-      : others ? `Next up: ${esc(game.players[after].name)}` : 'Last player still in';
+    const next = others ? `Next up: ${esc(game.players[after].name)}` : 'Last player still in';
     return `${bar()}${eventLine()}
       <div class="who ${shown === i ? '' : 'arrive'}"><h1>${esc(p.name)}</h1><p><b>${Flip7.score(p)}</b> this round</p></div>
-      <div class="task">${task ? `<strong>Flip 3: card ${drawn + 1} of 3</strong><span class="pips" aria-hidden="true">${[0, 1, 2].map(k => `<i class="${k < drawn ? 'done' : ''}"></i>`).join('')}</span>` : `Tap the card drawn${Flip7.canStick(game) ? ', or stick' : ''}`}</div>
-      <div class="hand">${cards.join('') || '<p>No cards yet</p>'}</div>
-      <div class="push">
-        <div class="pad nums">${Array.from({ length: 13 }, (_, n) => { const h = p.numbers.includes(n);
-          return `<button id="n${n}" data-do="number" data-v="${n}" ${h ? `class="held" aria-label="${n}, already held"` : ''}>${n}</button>`; }).join('')}</div>
-        <div class="pad mods">${Flip7.MODIFIERS.map(m => `<button id="m${m}" data-do="modifier" data-v="${m}" ${p.modifiers.includes(m) ? 'disabled' : ''}>${label(m)}</button>`).join('')}</div>
-        <div class="pad cards">${Object.entries(Flip7.CARD_NAMES).map(([k, v]) => `<button id="${k}" data-do="${k}">${v}</button>`).join('')}</div>
-        <div class="row end"><button id="bust" class="danger" data-do="bust" ${Flip7.canBust(game) ? '' : 'disabled'}>${p.second && p.numbers.length ? 'Use Chance' : 'Bust'}</button>
-          <button id="stick" data-do="stick" ${Flip7.canStick(game) ? '' : 'disabled'}>Stick</button></div>
-        <p class="next">${next}</p>
+      <div class="task">${task ? `<strong>Flip 3: card ${drawn + 1} of 3</strong><span class="pips" aria-hidden="true">${[0, 1, 2].map(k => `<i class="${k < drawn ? 'done' : ''}"></i>`).join('')}</span>` : next}${p.second ? '<span class="chance">Second Chance</span>' : ''}</div>
+      <div class="hand ${cards.length > 7 ? 'many' : ''}">${cards.join('') || '<p>No cards yet</p>'}</div>
+      <div class="pad">
+        ${Array.from({ length: 13 }, (_, n) => { const h = p.numbers.includes(n);
+          return `<button id="n${n}" class="num${h ? ' held' : ''}" data-do="number" data-v="${n}" ${h ? `aria-label="${n}, already held"` : ''}>${n}</button>`; }).join('')}
+        ${Flip7.MODIFIERS.map(m => `<button id="m${m}" class="plus" data-do="modifier" data-v="${m}" ${p.modifiers.includes(m) ? 'disabled' : ''}>${label(m)}</button>`).join('')}
+        ${Object.entries(Flip7.CARD_NAMES).map(([k, v]) => `<button id="${k}" class="special" data-do="${k}">${v}</button>`).join('')}
+        <button id="bust" class="end danger" data-do="bust" ${Flip7.canBust(game) ? '' : 'disabled'}>${p.second && p.numbers.length ? 'Use Chance' : 'Bust'}</button>
+        <button id="stick" class="end" data-do="stick" ${Flip7.canStick(game) ? '' : 'disabled'}>Stick</button>
       </div>`;
   }
 
