@@ -129,7 +129,9 @@
     app.innerHTML = !game ? setup() : game.phase === 'gameOver' ? gameOver() : game.phase === 'roundEnd' ? roundEnd()
       : task?.kind === 'choose' ? choose(task) : turn();
     shown = playing && task?.kind !== 'choose' ? Flip7.current(game) : null;
-    document.body.style.setProperty('--field', playing ? colour(Flip7.current(game)) : game?.phase === 'gameOver' ? colour(game.winner) : TABLE);
+    const field = playing ? colour(Flip7.current(game)) : game?.phase === 'gameOver' ? colour(game.winner) : TABLE;
+    document.body.style.setProperty('--field', field);
+    document.querySelector('meta[name=theme-color]').content = field; // phone status bar
     if (focus) document.getElementById(focus)?.focus({ preventScroll: true });
     save();
   }
@@ -184,6 +186,9 @@
   // Keep the phone from dimming mid-game, where the browser allows it.
   function keepAwake() { if (game && !document.hidden) navigator.wakeLock?.request('screen').catch(() => {}); }
   document.addEventListener('visibilitychange', keepAwake);
+
+  // Saves a copy of the app so it opens with no signal. Needs https, so not when opened as a file.
+  if (location.protocol.startsWith('http')) navigator.serviceWorker?.register('sw.js').catch(() => {});
 
   function boot(data) {
     try { restore(JSON.parse(localStorage.getItem(STORE))); } catch {}
