@@ -1,0 +1,130 @@
+:root {
+  color-scheme: light;
+  --card: #fffdf6;
+  --ink: #1d1a24;
+  --stop: #c4271b;
+  --gold: #ffcf3f;
+  --field: #0b6a70;
+  --display: 'Lilita One', 'Arial Rounded MT Bold', 'Arial Black', sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--field);
+  color: #fff;
+  font: 500 16px/1.4 Figtree, system-ui, sans-serif;
+  transition: background-color .25s;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 580px; min-height: 100%; margin: 0 auto; padding: 12px 16px 16px; display: flex; flex-direction: column; }
+h1, h2, p, ol { margin: 0; padding: 0; }
+h1 { font: 400 clamp(36px, 11vw, 52px)/1.05 var(--display); overflow-wrap: anywhere; }
+h2 { font: 400 24px/1.1 var(--display); }
+
+button, input, select { font: inherit; color: inherit; border: 0; border-radius: 10px; min-height: 44px; }
+button { cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; background: var(--card); color: var(--ink); font-weight: 700; padding: 8px 14px; }
+button:active:not(:disabled) { transform: translateY(2px); }
+button:disabled { opacity: .38; cursor: default; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.ghost { background: rgb(0 0 0 / .24); color: #fff; }
+.main { background: var(--gold); font: 400 22px/1.1 var(--display); min-height: 60px; width: 100%; }
+.main:disabled { background: rgb(0 0 0 / .24); color: #fff; opacity: .8; }
+.danger { background: var(--stop); color: #fff; }
+.row { display: flex; gap: 8px; }
+.row > * { flex: 1; }
+.push { margin-top: auto; }
+
+/* Top bar, and the line saying what the last card did */
+header { display: flex; align-items: center; gap: 8px; }
+header span { flex: 1; font-weight: 700; }
+.event { min-height: 44px; margin: 8px 0; padding: 9px 14px; border-radius: 10px; font-weight: 700; display: flex; align-items: center; }
+.event:empty { visibility: hidden; }
+.event.info { background: rgb(0 0 0 / .24); }
+.event.bust { background: var(--ink); outline: 2px solid #fff; }
+.event.freeze { background: #d3f0ff; color: var(--ink); }
+.event.second { background: var(--gold); color: var(--ink); }
+
+/* Play screen */
+.who { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.who > p { text-align: right; flex: none; line-height: 1.1; }
+.who b { display: block; font: 400 36px/1 var(--display); }
+.task { display: flex; align-items: center; gap: 10px; min-height: 24px; margin-top: 4px; }
+.pips { display: flex; gap: 5px; }
+.pips i { width: 14px; height: 20px; border-radius: 3px; border: 2px solid #fff; }
+.pips i.done { background: #fff; }
+.hand { display: flex; flex-wrap: wrap; align-content: center; gap: 6px; min-height: 76px; padding: 8px 0; }
+.hand p { opacity: .85; }
+.hand span { height: 56px; min-width: 40px; padding: 0 6px; border-radius: 7px; background: var(--card); color: var(--ink); display: grid; place-items: center; font: 400 24px/1 var(--display); box-shadow: 0 3px 0 rgb(0 0 0 / .25); }
+.hand .mod { background: var(--gold); }
+.hand .chance { font: 700 13px/1.1 Figtree, system-ui, sans-serif; text-align: center; background: #d3f0ff; }
+.arrive { animation: arrive .25s ease-out; }
+@keyframes arrive { from { transform: translateX(36px); opacity: 0; } }
+
+.pad { display: grid; gap: 6px; margin-bottom: 6px; }
+.nums { grid-template-columns: repeat(15, minmax(0, 1fr)); }
+.nums button { grid-column: span 3; min-height: clamp(48px, 8.4vh, 68px); font: 400 28px/1 var(--display); padding: 0; box-shadow: 0 3px 0 rgb(0 0 0 / .25); }
+.nums button:nth-child(n + 11) { grid-column: span 5; }
+.nums .held { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .75); }
+.mods { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.mods button { background: var(--gold); font: 400 20px/1 var(--display); padding: 0; }
+.cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cards button { background: #d3f0ff; min-height: 50px; padding: 4px; line-height: 1.1; }
+.end { margin-top: 6px; }
+.end .danger { background: var(--ink); }
+.end button { font: 400 24px/1 var(--display); min-height: 60px; }
+.next { text-align: center; padding-top: 10px; }
+
+/* Choosing who a card is played on */
+.targets { display: grid; gap: 10px; margin-top: 20px; }
+.targets button { background: var(--c); color: #fff; border: 3px solid #fff; min-height: 64px; font: 400 24px/1.1 var(--display); text-align: left; padding: 8px 18px; overflow-wrap: anywhere; }
+
+/* Setup */
+.fan { display: flex; justify-content: center; height: 140px; padding-top: 26px; margin-bottom: 8px; overflow: hidden; }
+.fan span { flex: none; width: 58px; height: 88px; margin: 0 -6px; border-radius: 9px; background: var(--card); color: var(--c); display: grid; place-items: center; font: 400 40px/1 var(--display); box-shadow: 0 0 0 1px rgb(0 0 0 / .18), 0 5px 0 rgb(0 0 0 / .2); transform: translateY(calc(var(--n) * var(--n) * 3px)) rotate(calc(var(--n) * 7deg)); }
+.event + h1 { margin-top: 10px; }
+.lead { margin: 8px 0 18px; max-width: 34em; }
+form { display: flex; gap: 8px; }
+input { flex: 1; background: var(--card); color: var(--ink); padding: 8px 14px; font-size: 18px; min-height: 52px; }
+input::placeholder { color: #6a6573; }
+form button { background: var(--gold); min-width: 76px; }
+.note { min-height: 24px; margin: 6px 0; font-weight: 700; }
+.seats { list-style: none; display: grid; gap: 8px; margin-bottom: 20px; }
+.seats li { display: flex; align-items: center; gap: 6px; background: var(--c); border: 2px solid #fff; border-radius: 12px; padding: 4px 4px 4px 14px; }
+.seats b { flex: 1; font: 400 21px/1.15 var(--display); overflow-wrap: anywhere; }
+.seats button { width: 44px; padding: 0; display: grid; place-items: center; }
+.seats svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Round end and final scores */
+.results { list-style: none; margin: 18px 0; background: var(--card); color: var(--ink); border-radius: 14px; padding: 4px 16px; }
+.results li { display: flex; align-items: center; gap: 12px; padding: 11px 0; }
+.results li + li { border-top: 1px solid #dfd9ca; }
+.results i { flex: none; width: 14px; height: 20px; border-radius: 3px; background: var(--c); }
+.results div { flex: 1; overflow-wrap: anywhere; line-height: 1.25; }
+.results div b { display: block; font-size: 18px; }
+.results > li > strong { font: 400 28px/1 var(--display); }
+.results .out strong { color: var(--stop); }
+label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; font-weight: 700; }
+select { background: var(--card); color: var(--ink); padding: 8px 12px; max-width: 60%; font-size: 16px; }
+.win { text-align: center; padding: 16px 0 4px; }
+.win .crown { width: 92px; height: 66px; margin: 0 auto 10px; display: block; }
+.win p { font-size: 18px; margin-top: 6px; }
+.stack { display: grid; gap: 10px; }
+
+dialog { border: 0; border-radius: 16px; background: var(--card); color: var(--ink); padding: 22px; width: min(360px, calc(100vw - 32px)); }
+dialog::backdrop { background: rgb(0 0 0 / .6); }
+dialog p { margin: 8px 0 18px; }
+dialog button:not(.danger) { background: #e7e1d2; }
+
+/* Short phones: keep Stick and Bust on screen */
+@media (max-height: 700px) {
+  .hand { min-height: 60px; padding: 4px 0; }
+  .hand span { height: 46px; min-width: 34px; font-size: 20px; }
+  .event { margin: 6px 0; }
+  .who h1 { font-size: 34px; }
+  .cards button { min-height: 44px; }
+  .end button { min-height: 52px; }
+  .next { padding-top: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { body { transition: none; } .arrive { animation: none; } }

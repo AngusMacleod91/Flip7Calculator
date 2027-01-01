@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flip 7 scorer</title>
+<meta name="claude:search" content="A score keeper for the card game Flip 7. Add players in seating order, then tap each card as it is drawn; the page fills with that player's colour and moves on to the next person. Handles Freeze, Flip 3, Second Chance, busts and sticking, and keeps totals hidden until someone reaches 200. Also a scoreboard, score counter or calculator for a push-your-luck party card game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app"></main>
+<dialog id="quit" aria-labelledby="quit-title">
+  <h2 id="quit-title">End this game?</h2>
+  <p>Everyone's scores will be lost. The player names are kept.</p>
+  <div class="row">
+    <button data-do="closeQuit">Keep playing</button>
+    <button data-do="quit" class="danger">End game</button>
+  </div>
+</dialog>
+<script src="game.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
