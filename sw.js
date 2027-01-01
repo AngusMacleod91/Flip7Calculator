@@ -18,8 +18,10 @@ self.addEventListener('activate', e => {
     .then(() => self.clients.claim()));
 });
 
-async function fromNetwork(request) {
-  const response = await fetch(request);
+// GitHub Pages lets browsers reuse files for 10 minutes. 'no-cache' asks the site
+// each time instead, so an update shows the next time the app is opened.
+async function fromNetwork(request, font) {
+  const response = await fetch(request, font ? {} : { cache: 'no-cache' });
   if (response.ok || response.type === 'opaque') (await caches.open(CACHE)).put(request, response.clone());
   return response;
 }
@@ -28,7 +30,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   const font = FONT_HOSTS.includes(url.hostname);
   if (e.request.method !== 'GET' || !(font || url.origin === location.origin)) return;
-  const network = fromNetwork(e.request);
+  const network = fromNetwork(e.request, font);
   e.waitUntil(network.catch(() => {}));
   e.respondWith((async () => {
     const saved = await caches.match(e.request, { cacheName: CACHE, ignoreSearch: !font });
